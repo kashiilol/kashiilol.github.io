@@ -5,10 +5,9 @@ import type { Track } from '../data/tracks';
 export interface Props {
   track: Track;
   priority?: boolean;
-  index?: number;
 }
 
-const { track, priority = false, index } = Astro.props;
+const { track, priority = false } = Astro.props;
 ---
 
 <article class="track-card" box-="square">
@@ -28,13 +27,6 @@ const { track, priority = false, index } = Astro.props;
       fetchpriority={priority ? 'high' : 'auto'}
     />
     <span class="play-mark" aria-hidden="true">▶</span>
-    {
-      index !== undefined && (
-        <span class="track-index" aria-hidden="true">
-          {String(index + 1).padStart(2, '0')}
-        </span>
-      )
-    }
   </a>
   <div class="track-body">
     <div class="track-meta">
@@ -127,15 +119,6 @@ const { track, priority = false, index } = Astro.props;
   .track-artwork:focus-visible .play-mark {
     opacity: 1;
     scale: 1.05;
-  }
-
-  .track-index {
-    position: absolute;
-    z-index: 2;
-    inset: auto auto 0.65rem 0.75rem;
-    color: white;
-    font-size: 0.78rem;
-    letter-spacing: 0.1em;
   }
 
   .track-body {
