@@ -27,7 +27,7 @@ const spotifyPlaylistId = '4627RK8bmbXSTGxg0w9MDf';
         {
           originalTracks.map((track) => {
             const index = trackIndex(track);
-            return <TrackCard track={track} index={index} priority={index < 3} />;
+            return <TrackCard track={track} priority={index < 3} />;
           })
         }
       </div>
@@ -44,7 +44,7 @@ const spotifyPlaylistId = '4627RK8bmbXSTGxg0w9MDf';
         {
           reinterpretations.map((track) => {
             const index = trackIndex(track);
-            return <TrackCard track={track} index={index} priority={index < 3} />;
+            return <TrackCard track={track} priority={index < 3} />;
           })
         }
       </div>
