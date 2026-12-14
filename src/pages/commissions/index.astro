@@ -29,7 +29,7 @@ const faqs = [
   {
     question: 'How does payment work?',
     answer:
-      'Payments are arranged through a parent or guardian. Half is due before work starts, and the other half is due after final approval but before the finished files are delivered. Prices and invoices are in AUD. International clients may be charged a conversion fee by their payment provider.',
+      'Payments are arranged through a parent or guardian. Half is due before work starts, and the other half is due after final approval but before the finished files are delivered. International clients may be charged a conversion fee by their payment provider.',
   },
   {
     question: 'What is the refund policy?',
@@ -150,7 +150,6 @@ const longestNote = conversionNote('NZD', '2026-09-28');
           <summary>View message template</summary>
           <div class="details-body">
             <div class="details-heading">
-              <p>Copy this and replace the bracketed details.</p>
               <button type="button" id="copy-template">Copy template</button>
             </div>
             <pre
@@ -465,15 +464,9 @@ Anything else I should know: I have the vocals recorded and would also like an i
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    justify-content: space-between;
+    justify-content: flex-end;
     gap: 0.6rem;
     padding-block-end: 0.8rem;
-  }
-
-  .details-heading p {
-    margin: 0;
-    color: var(--foreground1);
-    font-size: 0.88rem;
   }
 
   #copy-template {

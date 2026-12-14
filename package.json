@@ -10,7 +10,8 @@
     "lint": "eslint . --max-warnings=0 && astro-shell-copy-lint",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "test:ui": "npm --prefix tests/ui ci && npm --prefix tests/ui test"
   },
   "dependencies": {
     "@brainage04/astro-shell": "0.10.0",
