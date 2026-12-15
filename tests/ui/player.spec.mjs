@@ -10,14 +10,17 @@ test('opening the player preserves button size and hands keyboard focus to the f
   const button = page.locator('#load-featured-player');
   await button.focus();
   const size = () => button.evaluate((element) => [element.offsetWidth, element.offsetHeight]);
+  await expect(button).toHaveAccessibleName('Play latest track');
   const initial = await size();
   await page.keyboard.press('Enter');
   const request = await api.promise;
   expect.soft(await button.evaluate((element) => element.matches(':focus-visible'))).toBe(true);
   expect.soft(await size()).toEqual(initial);
+  await expect(button).toHaveAccessibleName('Loading…');
   await request.abort();
   const frame = page.locator('#featured-player-embed iframe');
   await expect(frame).toBeVisible();
   expect.soft(await size()).toEqual(initial);
   await expect(frame).toBeFocused();
+  await expect(button).toHaveAccessibleName('Player loaded');
 });

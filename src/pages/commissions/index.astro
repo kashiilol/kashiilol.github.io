@@ -34,7 +34,7 @@ const faqs = [
   {
     question: 'What is the refund policy?',
     answer:
-      'If I can’t complete the agreed project, the up-front payment will be refunded. If you cancel after work starts, the up-front payment is not refundable because it covers work already completed.',
+      'If I can’t complete the agreed project, the up-front payment will be refunded. If you cancel after work starts, the up-front payment is not refundable because it covers work already\u00a0completed.',
   },
 ] as const;
 
@@ -321,6 +321,11 @@ Anything else I should know: I have the vocals recorded and would also like an i
     font-weight: 400;
     letter-spacing: 0.08em;
     text-transform: uppercase;
+  }
+
+  .summary,
+  .flow-list p {
+    text-wrap: balance;
   }
 
   .summary {

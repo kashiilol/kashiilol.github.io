@@ -22,8 +22,17 @@ const playerUrl = `https://w.soundcloud.com/player/?url=${encodeURIComponent(tra
     />
   </div>
   <div class="player-copy">
-    <h1 id="featured-track-title">{track.title}</h1>
-    <p class="track-meta">{track.format} · {track.genre} · {track.releaseDate}</p>
+    <h1 id="featured-track-title">
+      {
+        track.title.split(/(?=[+*])/).map((part, index) => (
+          <>
+            {index > 0 && <wbr />}
+            {part}
+          </>
+        ))
+      }
+    </h1>
+    <p class="track-meta">{track.format} · {track.genre} · <span>{track.releaseDate}</span></p>
     {track.note && <p class="track-note">{track.note}</p>}
     <div class="player-actions">
       <button
@@ -35,7 +44,9 @@ const playerUrl = `https://w.soundcloud.com/player/?url=${encodeURIComponent(tra
         aria-controls="featured-player-embed"
         aria-expanded="false"
       >
-        <span aria-hidden="true">▶</span> Play latest track
+        <span class="play"><span aria-hidden="true">▶</span> Play latest track</span>
+        <span class="loading">Loading…</span>
+        <span class="loaded">Player loaded</span>
       </button>
     </div>
   </div>
@@ -46,7 +57,6 @@ const playerUrl = `https://w.soundcloud.com/player/?url=${encodeURIComponent(tra
   .featured-player {
     display: grid;
     grid-template-columns: minmax(10rem, 18rem) minmax(0, 1fr);
-    overflow: hidden;
     border: 1px solid var(--border-subtle);
     background:
       linear-gradient(112deg, color-mix(in srgb, var(--accent-secondary) 12%, transparent), transparent 56%),
@@ -68,8 +78,10 @@ const playerUrl = `https://w.soundcloud.com/player/?url=${encodeURIComponent(tra
   .player-copy {
     min-width: 0;
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     align-content: center;
     justify-items: start;
+    overflow-wrap: anywhere;
     padding: clamp(1.25rem, 4vw, 3rem);
   }
 
@@ -78,6 +90,7 @@ const playerUrl = `https://w.soundcloud.com/player/?url=${encodeURIComponent(tra
     font-size: clamp(2.3rem, 7vw, 5rem);
     line-height: 0.9;
     letter-spacing: -0.07em;
+    text-wrap: balance;
   }
 
   .track-meta {
@@ -86,16 +99,39 @@ const playerUrl = `https://w.soundcloud.com/player/?url=${encodeURIComponent(tra
     font: 0.8rem/1.4 var(--font-mono);
   }
 
+  .track-meta span {
+    white-space: nowrap;
+  }
+
   .track-note {
     margin-block: 0.8rem 0;
     color: var(--foreground1);
   }
 
   .player-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.7rem;
     padding-block-start: 1.35rem;
+  }
+
+  #load-featured-player {
+    display: inline-grid;
+    place-items: center;
+  }
+
+  #load-featured-player > span {
+    grid-area: 1 / 1;
+    visibility: hidden;
+  }
+
+  .play {
+    display: flex;
+    align-items: center;
+    gap: inherit;
+  }
+
+  #load-featured-player:not([aria-busy], :disabled) .play,
+  #load-featured-player[aria-busy] .loading,
+  #load-featured-player:disabled .loaded {
+    visibility: visible;
   }
 
   .player-embed {
@@ -124,10 +160,6 @@ const playerUrl = `https://w.soundcloud.com/player/?url=${encodeURIComponent(tra
 
     .player-copy {
       padding: 1rem;
-    }
-
-    .player-actions > * {
-      flex: 1 1 100%;
     }
 
     .player-embed :global(iframe) {

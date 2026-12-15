@@ -51,13 +51,13 @@ const loadButton = document.querySelector<HTMLButtonElement>('#load-featured-pla
 const embed = document.querySelector<HTMLElement>('#featured-player-embed');
 
 loadButton?.addEventListener('click', async () => {
-  if (!embed || embed.querySelector('iframe')) return;
+  if (!embed || loadButton.ariaBusy === 'true') return;
 
   const playerUrl = loadButton.dataset.playerUrl;
   const trackTitle = loadButton.dataset.trackTitle;
   if (!playerUrl || !trackTitle) return;
 
-  loadButton.disabled = true;
+  loadButton.ariaBusy = 'true';
   spotifyController?.pause();
 
   // The widget API only sees the player's ready message if it is loaded before the iframe.
@@ -76,7 +76,9 @@ loadButton?.addEventListener('click', async () => {
   embed.append(iframe);
   embed.hidden = false;
   loadButton.setAttribute('aria-expanded', 'true');
-  loadButton.textContent = 'Player loaded';
+  if (document.activeElement === loadButton) iframe.focus();
+  loadButton.ariaBusy = null;
+  loadButton.disabled = true;
 
   if (soundCloud) {
     soundCloudWidget = soundCloud.Widget(iframe);
