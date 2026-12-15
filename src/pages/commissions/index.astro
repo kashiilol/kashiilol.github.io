@@ -53,48 +53,46 @@ const longestNote = conversionNote('NZD', '2026-09-28');
         <h2 id="pricing-title">Choose a service</h2>
         <div class="currency-picker">
           <label for="price-currency">Prices in</label>
-          {
-            /* A native select, as on the Skyport Minigames site: the system draws the option list, so it always fits
-               the screen. Disabled until src/scripts/currency.ts can convert prices. */
-          }
+          {/* A native select, as on the Skyport Minigames site: the system draws the option list, so it always fits
+               the screen. Disabled until src/scripts/currency.ts can convert prices. */}
           <select id="price-currency" name="currency" autocomplete="off" disabled>
-            {
-              Object.entries(currencies).map(([code, currency]) => (
-                <option value={code} selected={code === baseCurrency}>
-                  {currency.label}
-                </option>
-              ))
-            }
+            {Object.entries(currencies).map(([code, currency]) => (
+              <option value={code} selected={code === baseCurrency}>
+                {currency.label}
+              </option>
+            ))}
           </select>
         </div>
       </div>
       <div class="currency-note">
-        <p id="price-note" aria-live="polite">{audNote}</p>
-        <p class="currency-note-sizer" aria-hidden="true">{longestNote}</p>
+        <p id="price-note" aria-live="polite">
+          {audNote}
+        </p>
+        <p class="currency-note-sizer" aria-hidden="true">
+          {longestNote}
+        </p>
       </div>
 
       <div class="pricing-grid">
-        {
-          services.map((service) => (
-            <article class="price-card" id={service.id}>
-              <div class="price-card__header">
-                <h3>{service.name}</h3>
-                <p class="price">
-                  <small>from</small> <span data-aud={service.aud}>{formatPrice(service.aud)}</span>
-                </p>
-              </div>
-              <p class="summary">{service.summary}</p>
-              <ul>
-                {service.includes.map((item) => (
-                  <li>{item}</li>
-                ))}
-              </ul>
-              <a class="action-button service-action" href="#contact" data-service={service.name}>
-                Ask about this service
-              </a>
-            </article>
-          ))
-        }
+        {services.map((service) => (
+          <article class="price-card" id={service.id}>
+            <div class="price-card__header">
+              <h3>{service.name}</h3>
+              <p class="price">
+                <small>from</small> <span data-aud={service.aud}>{formatPrice(service.aud)}</span>
+              </p>
+            </div>
+            <p class="summary">{service.summary}</p>
+            <ul>
+              {service.includes.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+            <a class="action-button service-action" href="#contact" data-service={service.name}>
+              Ask about this service
+            </a>
+          </article>
+        ))}
       </div>
     </section>
 
@@ -105,21 +103,27 @@ const longestNote = conversionNote('NZD', '2026-09-28');
       <ol class="flow-list">
         <li>
           <div>
-            <h3>Send</h3><p>Use the contact details below to send me a short project brief.</p>
+            <h3>Send</h3>
+            <p>Use the contact details below to send me a short project brief.</p>
           </div>
         </li>
         <li>
           <div>
-            <h3>Quote</h3><p>Scope, price, revisions, rights and timing are confirmed in writing.</p>
+            <h3>Quote</h3>
+            <p>Scope, price, revisions, rights and timing are confirmed in writing.</p>
           </div>
         </li>
         <li>
           <div>
-            <h3>Create</h3><p>A first pass is made and shared at the agreed review point.</p>
+            <h3>Create</h3>
+            <p>A first pass is made and shared at the agreed review point.</p>
           </div>
         </li>
         <li>
-          <div><h3>Finish</h3><p>Feedback is applied and the approved files are delivered.</p></div>
+          <div>
+            <h3>Finish</h3>
+            <p>Feedback is applied and the approved files are delivered.</p>
+          </div>
         </li>
       </ol>
     </section>
@@ -129,14 +133,16 @@ const longestNote = conversionNote('NZD', '2026-09-28');
         <h2 id="contact-title">Contact</h2>
         <dl>
           <div>
-            <dt>Discord</dt><dd>
+            <dt>Discord</dt>
+            <dd>
               <a class="action-button contact-action" href={discordProfileUrl} target="_blank" rel="noreferrer">
                 helpimdead111<span class="sr-only"> (opens in new tab)</span>
               </a>
             </dd>
           </div>
           <div>
-            <dt>Also on</dt><dd>
+            <dt>Also on</dt>
+            <dd>
               <a class="action-button contact-action" href={soundCloudProfile} target="_blank" rel="noreferrer">
                 SoundCloud<span class="sr-only"> (opens in new tab)</span>
               </a>
@@ -150,10 +156,11 @@ const longestNote = conversionNote('NZD', '2026-09-28');
           <summary>View message template</summary>
           <div class="details-body">
             <div class="details-heading">
-              <button type="button" id="copy-template">Copy template</button>
+              <button type="button" id="copy-template">
+                Copy template
+              </button>
             </div>
-            <pre
-              id="message-template">Hi, I’m [your name].
+            <pre id="message-template">Hi, I’m [your name].
 
 Service: [e.g. custom beat]
 Project: [what you want made]
@@ -190,14 +197,12 @@ Anything else I should know: I have the vocals recorded and would also like an i
         <h2 id="faq-title">Q&A</h2>
       </div>
       <div class="faq-list">
-        {
-          faqs.map((faq) => (
-            <article class="faq-item">
-              <h3>{faq.question}</h3>
-              <p>{faq.answer}</p>
-            </article>
-          ))
-        }
+        {faqs.map((faq) => (
+          <article class="faq-item">
+            <h3>{faq.question}</h3>
+            <p>{faq.answer}</p>
+          </article>
+        ))}
       </div>
     </section>
   </div>

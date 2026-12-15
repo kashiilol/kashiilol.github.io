@@ -23,16 +23,16 @@ const playerUrl = `https://w.soundcloud.com/player/?url=${encodeURIComponent(tra
   </div>
   <div class="player-copy">
     <h1 id="featured-track-title">
-      {
-        track.title.split(/(?=[+*])/).map((part, index) => (
-          <>
-            {index > 0 && <wbr />}
-            {part}
-          </>
-        ))
-      }
+      {track.title.split(/(?=[+*])/).map((part, index) => (
+        <>
+          {index > 0 && <wbr />}
+          {part}
+        </>
+      ))}
     </h1>
-    <p class="track-meta">{track.format} · {track.genre} · <span>{track.releaseDate}</span></p>
+    <p class="track-meta">
+      {track.format} · {track.genre} · <span>{track.releaseDate}</span>
+    </p>
     {track.note && <p class="track-note">{track.note}</p>}
     <div class="player-actions">
       <button
@@ -44,7 +44,9 @@ const playerUrl = `https://w.soundcloud.com/player/?url=${encodeURIComponent(tra
         aria-controls="featured-player-embed"
         aria-expanded="false"
       >
-        <span class="play"><span aria-hidden="true">▶</span> Play latest track</span>
+        <span class="play">
+          <span aria-hidden="true">▶</span> Play latest track
+        </span>
         <span class="loading">Loading…</span>
         <span class="loaded">Player loaded</span>
       </button>

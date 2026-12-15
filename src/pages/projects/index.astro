@@ -24,12 +24,10 @@ const spotifyPlaylistId = '4627RK8bmbXSTGxg0w9MDf';
         <p>{uploadCount(originalTracks.length)}</p>
       </div>
       <div class="track-grid">
-        {
-          originalTracks.map((track) => {
-            const index = trackIndex(track);
-            return <TrackCard track={track} priority={index < 3} />;
-          })
-        }
+        {originalTracks.map((track) => {
+          const index = trackIndex(track);
+          return <TrackCard track={track} priority={index < 3} />;
+        })}
       </div>
     </section>
 
@@ -41,12 +39,10 @@ const spotifyPlaylistId = '4627RK8bmbXSTGxg0w9MDf';
         <p>{uploadCount(reinterpretations.length)}</p>
       </div>
       <div class="track-grid track-grid--two">
-        {
-          reinterpretations.map((track) => {
-            const index = trackIndex(track);
-            return <TrackCard track={track} priority={index < 3} />;
-          })
-        }
+        {reinterpretations.map((track) => {
+          const index = trackIndex(track);
+          return <TrackCard track={track} priority={index < 3} />;
+        })}
       </div>
     </section>
 

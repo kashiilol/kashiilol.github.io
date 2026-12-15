@@ -26,18 +26,23 @@ const { track, priority = false } = Astro.props;
       loading={priority ? 'eager' : 'lazy'}
       fetchpriority={priority ? 'high' : 'auto'}
     />
-    <span class="play-mark" aria-hidden="true">▶</span>
+    <span class="play-mark" aria-hidden="true">
+      ▶
+    </span>
   </a>
   <div class="track-body">
     <div class="track-meta">
-      <span class="site-badge" is-="badge">{track.format}</span>
+      <span class="site-badge" is-="badge">
+        {track.format}
+      </span>
       <span>{track.genre}</span>
       <span>{track.year}</span>
     </div>
     <h2>
-      <a href={track.url} target="_blank" rel="noreferrer"
-        >{track.title}<span class="sr-only"> (opens in new tab)</span></a
-      >
+      <a href={track.url} target="_blank" rel="noreferrer">
+        {track.title}
+        <span class="sr-only"> (opens in new tab)</span>
+      </a>
     </h2>
     {track.note && <p>{track.note}</p>}
   </div>

@@ -15,8 +15,12 @@ const featuredTracks = tracks.filter((track) => track.featured).slice(0, 3);
       <p class="lead">I make electronic dance and pop music from Brisbane, Queensland, Australia.</p>
       <p class="availability">Open for commissions</p>
       <div class="hero-actions">
-        <a class="action-button" href={withBase('/projects/')}>Listen to tracks</a>
-        <a class="action-button action-button--ghost" href={withBase('/commissions/')}>Book a commission</a>
+        <a class="action-button" href={withBase('/projects/')}>
+          Listen to tracks
+        </a>
+        <a class="action-button action-button--ghost" href={withBase('/commissions/')}>
+          Book a commission
+        </a>
       </div>
     </ProfileCard>
 
@@ -26,7 +30,9 @@ const featuredTracks = tracks.filter((track) => track.featured).slice(0, 3);
         <a href={withBase('/projects/')}>View all tracks</a>
       </div>
       <div class="track-grid">
-        {featuredTracks.map((track, index) => <TrackCard track={track} priority={index === 0} />)}
+        {featuredTracks.map((track, index) => (
+          <TrackCard track={track} priority={index === 0} />
+        ))}
       </div>
     </section>
   </div>

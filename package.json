@@ -14,7 +14,7 @@
     "test:ui": "npm --prefix tests/ui ci && npm --prefix tests/ui test"
   },
   "dependencies": {
-    "@brainage04/astro-shell": "0.10.0",
+    "@brainage04/astro-shell": "github:brainage04/AstroShell#0f4f7d59cbb1621edd01bb0e3abfdcd682e28407",
     "@webtui/css": "0.1.10"
   },
   "devDependencies": {
