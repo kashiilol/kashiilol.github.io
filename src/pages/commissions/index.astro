@@ -343,14 +343,13 @@ Anything else I should know: I have the vocals recorded and would also like an i
     display: grid;
     gap: 0.45rem;
     margin-block: 1rem;
-    padding: 0;
-    list-style: none;
+    padding-inline-start: 2ch;
+    list-style: '+ ' outside;
     color: var(--foreground1);
     font-size: 0.9rem;
   }
 
-  .price-card li::before {
-    content: '+ ';
+  .price-card li::marker {
     color: var(--accent-primary);
     font-family: var(--font-mono);
   }
