@@ -65,7 +65,7 @@ select {
   border-radius: 0;
   background: var(--control-bg);
   color: var(--foreground0);
-  padding: 0.7rem 0.8rem;
+  padding: 0.7rem;
 }
 
 textarea {
