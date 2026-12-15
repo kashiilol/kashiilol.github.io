@@ -4,7 +4,11 @@ export const PREVIEW_PORT = 46125;
 const SERVER_START_TIMEOUT_MS = 300_000;
 
 export default defineConfig({
-  testMatch: 'ui-checks.mjs',
+  testMatch: ['ui-checks.mjs', 'player.spec.mjs'],
+  use: {
+    baseURL: `http://127.0.0.1:${PREVIEW_PORT}`,
+    launchOptions: { executablePath: process.env.CHROMIUM_PATH },
+  },
   workers: 1,
   outputDir: 'test-results/playwright',
   webServer: {
