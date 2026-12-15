@@ -19,7 +19,6 @@ html:root {
   --panel-border: var(--border-subtle);
   --control-bg: color-mix(in srgb, var(--background0) 80%, transparent);
   --control-border: color-mix(in srgb, var(--foreground2) 42%, transparent);
-  --control-height: 2.9rem;
 }
 
 img,

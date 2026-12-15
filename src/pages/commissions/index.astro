@@ -48,6 +48,7 @@ const longestNote = conversionNote('NZD', '2026-09-28');
   description="Music production commissions for custom beats, mixing, beat licences and full song production."
 >
   <div class="commissions-page">
+    <h1 class="sr-only">Commissions</h1>
     <section id="services" class="services-section" aria-labelledby="pricing-title">
       <div class="section-heading">
         <h2 id="pricing-title">Choose a service</h2>
@@ -510,6 +511,7 @@ Anything else I should know: I have the vocals recorded and would also like an i
 
   .faq-list {
     display: grid;
+    align-items: start;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.7rem;
   }
