@@ -79,6 +79,7 @@ textarea::placeholder {
 
 .track-grid {
   display: grid;
+  grid-auto-rows: 1fr;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(0.9rem, 2vw, 1.35rem);
 }
