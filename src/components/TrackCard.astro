@@ -10,7 +10,7 @@ export interface Props {
 const { track, priority = false } = Astro.props;
 ---
 
-<article class="track-card" box-="square">
+<article class="track-card">
   <a
     class="track-artwork"
     href={track.url}
@@ -55,7 +55,7 @@ const { track, priority = false } = Astro.props;
     gap: 1ch;
     display: grid;
     grid-template-rows: auto 1fr;
-    border-color: var(--panel-border);
+    border: 1px solid var(--panel-border);
     background: var(--panel-bg);
     box-shadow: var(--shadow-raised);
     overflow: hidden;
