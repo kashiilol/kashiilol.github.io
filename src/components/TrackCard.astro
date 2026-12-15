@@ -51,7 +51,8 @@ const { track, priority = false } = Astro.props;
 <style>
   .track-card {
     min-width: 0;
-    padding: 0;
+    padding: 1ch;
+    gap: 1ch;
     display: grid;
     grid-template-rows: auto 1fr;
     border-color: var(--panel-border);
@@ -132,7 +133,6 @@ const { track, priority = false } = Astro.props;
     min-width: 0;
     flex-direction: column;
     align-items: flex-start;
-    padding: 1rem;
   }
 
   .track-meta {
@@ -163,11 +163,5 @@ const { track, priority = false } = Astro.props;
     margin-block: 0.7rem 0;
     color: var(--foreground1);
     font-size: 0.9rem;
-  }
-
-  @media (max-width: 520px) {
-    .track-body {
-      padding: 0.9rem;
-    }
   }
 </style>
